@@ -1,6 +1,6 @@
 {
   "name": "@rowscape/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React adapter for Rowscape: a fast, accessible data grid for 100k+ rows.",
   "license": "MIT",
   "type": "module",
