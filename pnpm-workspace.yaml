@@ -1,0 +1,16 @@
+packages:
+  - packages/*
+  - apps/*
+
+allowBuilds:
+  # These select or verify a prebuilt native binary for the platform (Vite, Angular CLI).
+  esbuild: true
+  '@parcel/watcher': true
+  lmdb: true
+  msgpackr-extract: true
+
+# pnpm rejects packages published less than a day ago (supply-chain protection).
+# Our own scopes are exempt so fresh releases can be used right away.
+minimumReleaseAgeExclude:
+  - '@rowscape/*'
+  - '@chndn004/*'

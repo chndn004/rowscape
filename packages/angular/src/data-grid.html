@@ -1,0 +1,203 @@
+@if (view(); as v) {
+<div
+  #root
+  role="grid"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-rowcount]="v.rowCount + headerRows"
+  [attr.aria-colcount]="v.columnCount"
+  [attr.aria-multiselectable]="v.selectionMode === 'multi' ? true : null"
+  [class]="'rs-grid ' + gridClass()"
+>
+  <div class="rs-head" role="rowgroup" [style.width.px]="v.totalWidth">
+    <!-- Header row -->
+    <div role="row" aria-rowindex="1" class="rs-row rs-header-row" [style.width.px]="v.totalWidth">
+      @for (s of sections(); track s.className) {
+      <div [class]="'rs-section ' + s.className" [style.width.px]="s.width">
+        @for (c of s.columns; track c.id) {
+        <div
+          role="columnheader"
+          [attr.aria-colindex]="c.index + 1"
+          [attr.aria-sort]="sortAria(c)"
+          [attr.aria-keyshortcuts]="c.resizable ? 'Alt+ArrowLeft Alt+ArrowRight' : null"
+          [attr.data-rs-row]="-1"
+          [attr.data-rs-col]="c.index"
+          [attr.data-focused]="isFocused(v, -1, c.index)"
+          [tabIndex]="tabIndex(v, -1, c.index)"
+          [class]="cellClass(v, null, c)"
+          [style.width.px]="c.width"
+          [style.left.px]="left(c)"
+        >
+          @if (c.kind === 'select') {
+          <input
+            type="checkbox"
+            data-rs-action="select-all"
+            aria-label="Select all rows"
+            tabindex="-1"
+            [checked]="v.allSelected"
+            [indeterminate]="v.someSelected"
+          />
+          } @else { @if (c.sortable) {
+          <button
+            type="button"
+            class="rs-sort-button"
+            data-rs-action="sort"
+            [attr.data-rs-column]="c.id"
+            tabindex="-1"
+          >
+            <span class="rs-cell-text">{{ c.header }}</span>
+            @if (c.sort) {
+            <span class="rs-sort-indicator" aria-hidden="true"
+              >{{ c.sort === 'asc' ? '▲' : '▼' }}{{ c.sortIndex }}</span
+            >
+            }
+          </button>
+          } @else {
+          <span class="rs-cell-text">{{ c.header }}</span>
+          } @if (c.resizable) {
+          <span
+            class="rs-resizer"
+            data-rs-action="resize"
+            [attr.data-rs-column]="c.id"
+            aria-hidden="true"
+          ></span>
+          } }
+        </div>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Filter row -->
+    <div role="row" aria-rowindex="2" class="rs-row rs-filter-row" [style.width.px]="v.totalWidth">
+      @for (s of sections(); track s.className) {
+      <div [class]="'rs-section ' + s.className" [style.width.px]="s.width">
+        @for (c of s.columns; track c.id) {
+        <div
+          role="gridcell"
+          class="rs-cell rs-filter-cell"
+          [attr.aria-colindex]="c.index + 1"
+          [style.width.px]="c.width"
+          [style.left.px]="left(c)"
+        >
+          @if (c.filterable) { @if (c.filterOptions; as options) {
+          <select
+            class="rs-filter-input"
+            data-rs-action="filter"
+            [attr.data-rs-column]="c.id"
+            [attr.aria-label]="'Filter ' + c.header"
+          >
+            <option value="" [selected]="c.filter === ''">All</option>
+            @for (option of options; track option) {
+            <option [value]="option" [selected]="c.filter === option">{{ option }}</option>
+            }
+          </select>
+          } @else {
+          <input
+            type="text"
+            class="rs-filter-input"
+            data-rs-action="filter"
+            autocomplete="off"
+            [attr.data-rs-column]="c.id"
+            [attr.aria-label]="'Filter ' + c.header"
+            [attr.aria-invalid]="c.filterError ? true : null"
+            [attr.title]="c.filterError"
+            [placeholder]="placeholder(c)"
+            [value]="c.filter"
+          />
+          } }
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+
+  <div
+    class="rs-body"
+    role="rowgroup"
+    [style.height.px]="v.bodyHeight"
+    [style.width.px]="v.totalWidth"
+  >
+    @for (row of v.rows; track row.key) {
+    <div
+      role="row"
+      [attr.aria-rowindex]="row.index + headerRows + 1"
+      [attr.aria-selected]="row.kind === 'data' && v.selectionMode !== 'none' ? row.selected : null"
+      [attr.aria-expanded]="row.kind === 'group' ? row.expanded : null"
+      [class]="row.kind === 'group' ? 'rs-row rs-group-row' : 'rs-row'"
+      [style.top.px]="row.top"
+      [style.height.px]="v.rowHeight"
+      [style.width.px]="v.totalWidth"
+    >
+      @for (s of sections(); track s.className) {
+      <div [class]="'rs-section ' + s.className" [style.width.px]="s.width">
+        @for (c of s.columns; track c.id) {
+        <div
+          role="gridcell"
+          [attr.aria-colindex]="c.index + 1"
+          [attr.data-rs-row]="row.index"
+          [attr.data-rs-col]="c.index"
+          [attr.data-focused]="isFocused(v, row.index, c.index)"
+          [tabIndex]="tabIndex(v, row.index, c.index)"
+          [class]="cellClass(v, row, c)"
+          [style.width.px]="c.width"
+          [style.left.px]="left(c)"
+        >
+          @switch (c.kind) { @case ('select') { @if (row.kind === 'data') {
+          <input
+            type="checkbox"
+            data-rs-action="select-row"
+            aria-label="Select row"
+            tabindex="-1"
+            [attr.data-rs-row-id]="row.id"
+            [checked]="row.selected"
+          />
+          } } @case ('group') { @if (row.kind === 'group') {
+          <span [style.width.px]="row.depth * 16" style="flex: none"></span>
+          <button
+            type="button"
+            class="rs-group-toggle"
+            data-rs-action="toggle-group"
+            tabindex="-1"
+            [attr.data-rs-group]="row.key"
+            [attr.aria-expanded]="row.expanded"
+            [attr.aria-label]="(row.expanded ? 'Collapse ' : 'Expand ') + row.label"
+          >
+            ▶
+          </button>
+          <span class="rs-cell-text">{{ row.label }}</span>
+          <span class="rs-group-count">({{ row.count.toLocaleString() }})</span>
+          } } @default { @if (isEditing(v, row, c) && v.editing; as editing) {
+          <input
+            class="rs-editor"
+            data-rs-action="editor"
+            autocomplete="off"
+            [attr.aria-label]="'Edit ' + c.header"
+            [attr.aria-invalid]="editing.error ? true : null"
+            [attr.aria-describedby]="editing.error ? 'rs-edit-error-' + c.id : null"
+            [value]="editing.draft"
+          />
+          @if (editing.error) {
+          <span class="rs-edit-error" role="alert" [id]="'rs-edit-error-' + c.id"
+            >{{ editing.error }}</span
+          >
+          } } @else if (row.kind === 'data' && templates().get(c.id); as template) {
+          <ng-container
+            [ngTemplateOutlet]="template"
+            [ngTemplateOutletContext]="{ $implicit: row.row, row: asData(row), column: c, text: text(c, row) }"
+          />
+          } @else {
+          <span class="rs-cell-text">{{ text(c, row) }}</span>
+          } } }
+        </div>
+        }
+      </div>
+      }
+    </div>
+    } @if (v.rowCount === 0) {
+    <div class="rs-empty">{{ emptyMessage() }}</div>
+    }
+  </div>
+</div>
+<p class="rs-visually-hidden" aria-live="polite">{{ status(v) }}</p>
+}

@@ -1,0 +1,48 @@
+{
+  "name": "@rowscape/core",
+  "version": "0.0.0",
+  "description": "Headless, framework-agnostic data grid engine: virtualization, sorting, filtering, grouping, selection and editing for 100k+ rows.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
+    "test": "vitest run",
+    "bench": "pnpm build && node bench/pipeline.bench.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "data-grid",
+    "datagrid",
+    "table",
+    "virtualization",
+    "headless",
+    "react",
+    "angular"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chndn004/rowscape.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://chndn004.github.io/rowscape/",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

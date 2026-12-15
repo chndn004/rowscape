@@ -1,0 +1,55 @@
+{
+  "name": "@rowscape/angular",
+  "version": "0.0.0",
+  "description": "Angular adapter for Rowscape: a fast, accessible data grid for 100k+ rows.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "ngc -p tsconfig.build.json && cp ../core/src/styles.css dist/styles.css",
+    "typecheck": "ngc -p tsconfig.build.json --noEmit"
+  },
+  "keywords": [
+    "angular",
+    "data-grid",
+    "datagrid",
+    "table",
+    "virtualization",
+    "accessibility"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chndn004/rowscape.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://chndn004.github.io/rowscape/angular/",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@rowscape/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@angular/common": "~22.2.7",
+    "@angular/compiler": "~22.2.7",
+    "@angular/compiler-cli": "~22.2.7",
+    "@angular/core": "~22.2.7",
+    "@angular/platform-browser": "~22.2.7",
+    "rxjs": "^7.8.2"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=20.0.0",
+    "@angular/common": ">=20.0.0"
+  }
+}

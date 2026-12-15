@@ -1,0 +1,12 @@
+node_modules
+dist
+storybook-static
+coverage
+.turbo
+*.log
+.DS_Store
+coverage
+.angular
+test-results
+playwright-report
+site

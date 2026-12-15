@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "chndn004/rowscape" }],
+  "commit": false,
+  "fixed": [["@rowscape/core", "@rowscape/react", "@rowscape/angular"]],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["demo-react", "demo-angular", "demo-data", "e2e"]
+}

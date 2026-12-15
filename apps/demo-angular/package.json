@@ -1,0 +1,27 @@
+{
+  "name": "demo-angular",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "ng serve --port 4201",
+    "build": "ng build --base-href ${BASE_PATH:-/}angular/",
+    "preview": "vite preview --outDir dist/demo-angular/browser --port 4174 --base /angular/",
+    "typecheck": "ngc -p tsconfig.app.json --noEmit"
+  },
+  "dependencies": {
+    "@angular/common": "~22.2.7",
+    "@angular/compiler": "~22.2.7",
+    "@angular/core": "~22.2.7",
+    "@angular/platform-browser": "~22.2.7",
+    "@chndn004/tokens": "^0.1.0",
+    "@rowscape/angular": "workspace:^",
+    "demo-data": "workspace:*",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/build": "~22.2.8",
+    "@angular/cli": "~22.2.8",
+    "@angular/compiler-cli": "~22.2.7",
+    "vite": "^8.4.3"
+  }
+}
