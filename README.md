@@ -6,6 +6,8 @@
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@chandan-labs/grid-react"><img src="https://img.shields.io/npm/v/@chandan-labs/grid-react.svg?label=grid-react&logo=npm" alt="npm: @chandan-labs/grid-react"/></a>
+  <a href="https://www.npmjs.com/package/@chandan-labs/grid-angular"><img src="https://img.shields.io/npm/v/@chandan-labs/grid-angular.svg?label=grid-angular&logo=npm" alt="npm: @chandan-labs/grid-angular"/></a>
   <a href="https://github.com/chndn004/rowscape/actions/workflows/ci.yml"><img src="https://github.com/chndn004/rowscape/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"/></a>
 </p>
