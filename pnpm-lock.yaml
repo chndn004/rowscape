@@ -59,12 +59,12 @@ importers:
       '@angular/platform-browser':
         specifier: ~22.2.7
         version: 22.2.7(@angular/common@22.2.7(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.2.7(@angular/compiler@22.2.7)(rxjs@7.8.2))
-      '@chndn004/tokens':
-        specifier: ^0.1.0
-        version: 0.1.0
-      '@rowscape/angular':
+      '@chandan-labs/grid-angular':
         specifier: workspace:^
         version: link:../../packages/angular
+      '@chandan-labs/tokens':
+        specifier: ^0.1.0
+        version: 0.1.0
       demo-data:
         specifier: workspace:*
         version: link:../demo-data
@@ -87,18 +87,18 @@ importers:
 
   apps/demo-data:
     devDependencies:
-      '@rowscape/core':
+      '@chandan-labs/grid':
         specifier: workspace:^
         version: link:../../packages/core
 
   apps/demo-react:
     dependencies:
-      '@chndn004/ui':
-        specifier: ^0.1.0
-        version: 0.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@rowscape/react':
+      '@chandan-labs/grid-react':
         specifier: workspace:^
         version: link:../../packages/react
+      '@chandan-labs/ui':
+        specifier: ^0.1.0
+        version: 0.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       demo-data:
         specifier: workspace:*
         version: link:../demo-data
@@ -136,7 +136,7 @@ importers:
 
   packages/angular:
     dependencies:
-      '@rowscape/core':
+      '@chandan-labs/grid':
         specifier: workspace:^
         version: link:../core
     devDependencies:
@@ -167,7 +167,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@rowscape/core':
+      '@chandan-labs/grid':
         specifier: workspace:^
         version: link:../core
     devDependencies:
@@ -464,6 +464,15 @@ packages:
   '@bufbuild/protobuf@2.17.0':
     resolution: {integrity: sha512-hcPkSz6D7MiTU/5VBBhK+kxaYDoOdQ6yJRFJ3kS8Nydp+VZXfg1vrpABKPNod8bXMufsVCmiUJVIKFzCzta4uw==}
 
+  '@chandan-labs/tokens@0.1.0':
+    resolution: {integrity: sha512-nyXg5ZNTGYV+fcYD656InLpvXR4jkzHaTJ7Zb2pkwDONb+Jj+mBb5cX79CH3ci1s2sj+zgV1wIHbOtREZA6UKw==}
+
+  '@chandan-labs/ui@0.1.0':
+    resolution: {integrity: sha512-v8bJfmi/+2tZYwdnMUe+UzTuTjoWJcb6iX1EFjh24GZyhhQIizdaC9TIES5ARbTzqxIQiLNQ91okko5mX5EyJw==}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
+
   '@changesets/apply-release-plan@8.2.0':
     resolution: {integrity: sha512-ZtItaDXkswepcTn4U8smOs66iRvsIzqhTLAe3YmMA7rgmqr2DYsIFk83PZP8mbjGRtDQS8FQLskYwle17VLA7A==}
     engines: {node: ^22.11 || ^24 || >=26}
@@ -532,15 +541,6 @@ packages:
   '@changesets/write@1.1.1':
     resolution: {integrity: sha512-IZOnD8uQMPUmVSYZcr7wKtZ31xDFuI1ftpAqZ7oHkKmy681jJstugmVqL/mlKU6s4CjC3r3gv2W9go6wancHPA==}
     engines: {node: ^22.11 || ^24 || >=26}
-
-  '@chndn004/tokens@0.1.0':
-    resolution: {integrity: sha512-g9XoSmXhfzQYLG8JI8LIEMN+H3+8WPM/1H1gh9QTeV1xbO5v3Bu34HDtdUwX8P1uTSR5fGpIaS9Wx6btK7XkRA==}
-
-  '@chndn004/ui@0.1.0':
-    resolution: {integrity: sha512-ZAuwkY5RcBosH0TSah4g5qUvbqvXNRUs8AkfiCq2bxiB+QKYLfFcSkV8rdUkaF4Rkl5pLvuCijWJnK49FLwVow==}
-    peerDependencies:
-      react: '>=18'
-      react-dom: '>=18'
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -4364,6 +4364,18 @@ snapshots:
 
   '@bufbuild/protobuf@2.17.0': {}
 
+  '@chandan-labs/tokens@0.1.0': {}
+
+  '@chandan-labs/ui@0.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@chandan-labs/tokens': 0.1.0
+      '@radix-ui/react-dialog': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - '@types/react-dom'
+
   '@changesets/apply-release-plan@8.2.0':
     dependencies:
       '@changesets/config': 4.1.0
@@ -4477,18 +4489,6 @@ snapshots:
       '@changesets/types': 7.1.0
       human-id: 4.2.2
       yaml: 2.9.1
-
-  '@chndn004/tokens@0.1.0': {}
-
-  '@chndn004/ui@0.1.0(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@chndn004/tokens': 0.1.0
-      '@radix-ui/react-dialog': 1.3.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-    transitivePeerDependencies:
-      - '@types/react'
-      - '@types/react-dom'
 
   '@clack/core@1.6.0':
     dependencies:

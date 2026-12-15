@@ -1,6 +1,6 @@
 {
-  "name": "@rowscape/react",
-  "version": "0.0.0",
+  "name": "@chandan-labs/grid-react",
+  "version": "0.1.0",
   "description": "React adapter for Rowscape: a fast, accessible data grid for 100k+ rows.",
   "license": "MIT",
   "type": "module",
@@ -43,7 +43,7 @@
     "provenance": true
   },
   "dependencies": {
-    "@rowscape/core": "workspace:^"
+    "@chandan-labs/grid": "workspace:^"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

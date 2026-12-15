@@ -1,4 +1,4 @@
-# @rowscape/react
+# @chandan-labs/grid-react
 
 React adapter for Rowscape, a fast, accessible data grid for 100k+ rows.
 

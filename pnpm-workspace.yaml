@@ -12,5 +12,4 @@ allowBuilds:
 # pnpm rejects packages published less than a day ago (supply-chain protection).
 # Our own scopes are exempt so fresh releases can be used right away.
 minimumReleaseAgeExclude:
-  - '@rowscape/*'
-  - '@chndn004/*'
+  - '@chandan-labs/*'

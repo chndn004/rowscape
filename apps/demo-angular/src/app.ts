@@ -5,7 +5,7 @@ import {
   RsDataGrid,
   type EditEvent,
   type GridView,
-} from '@rowscape/angular';
+} from '@chandan-labs/grid-angular';
 import {
   applyEdit,
   generateOrders,

@@ -1,5 +1,5 @@
-import '@chndn004/ui/styles.css';
-import '@rowscape/react/styles.css';
+import '@chandan-labs/ui/styles.css';
+import '@chandan-labs/grid-react/styles.css';
 import './app.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

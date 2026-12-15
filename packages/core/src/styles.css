@@ -1,6 +1,6 @@
 /*
  * Rowscape: shared styles for every adapter (React, Angular).
- * Theme with the --rs-* variables. They default to @chndn004/ui's --ui-* tokens when present.
+ * Theme with the --rs-* variables. They default to @chandan-labs/ui's --ui-* tokens when present.
  */
 
 .rs-grid {

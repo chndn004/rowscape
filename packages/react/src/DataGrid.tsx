@@ -5,7 +5,7 @@ import {
   type Grid,
   type GridView,
   type RowView,
-} from '@rowscape/core';
+} from '@chandan-labs/grid';
 import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from 'react';
 
 export interface CellRenderContext<T> {
@@ -33,7 +33,7 @@ const HEADER_ROWS = 2;
 
 /**
  * Renders a Rowscape grid. All behavior (scrolling, keyboard, selection, editing) comes from
- * `connectGrid` in @rowscape/core, so this component only maps the view model to markup.
+ * `connectGrid` in @chandan-labs/grid, so this component only maps the view model to markup.
  */
 export function DataGrid<T>({
   grid,

@@ -17,6 +17,8 @@
   <a href="./docs/adr">Architecture decisions</a>
 </p>
 
+<p align="center"><sub>Rowscape is published as <code>@chandan-labs/grid</code>, <code>@chandan-labs/grid-react</code> and <code>@chandan-labs/grid-angular</code>.</sub></p>
+
 ---
 
 ## Features
@@ -33,7 +35,7 @@
 - **Pinned columns** on either side, and **column resizing** by mouse or keyboard.
 - **Accessible:** the ARIA grid pattern with a single tab stop, full keyboard support, and
   focus that survives virtualization ([ADR 0003](./docs/adr/0003-accessibility.md)).
-- **Themeable** with CSS variables. Uses [`@chndn004/ui`](https://github.com/chndn004/ui) design
+- **Themeable** with CSS variables. Uses [`@chandan-labs/ui`](https://github.com/chndn004/ui) design
   tokens automatically when they're on the page, and supports dark mode.
 
 ## Quick start
@@ -41,12 +43,12 @@
 ### React
 
 ```bash
-npm install @rowscape/react
+npm install @chandan-labs/grid-react
 ```
 
 ```tsx
-import '@rowscape/react/styles.css';
-import { DataGrid, useGrid, type ColumnDef } from '@rowscape/react';
+import '@chandan-labs/grid-react/styles.css';
+import { DataGrid, useGrid, type ColumnDef } from '@chandan-labs/grid-react';
 
 const columns: ColumnDef<Order>[] = [
   { id: 'id', header: 'Order', value: (o) => o.id, pin: 'left' },
@@ -63,12 +65,12 @@ function Orders({ orders }: { orders: Order[] }) {
 ### Angular
 
 ```bash
-npm install @rowscape/angular
+npm install @chandan-labs/grid-angular
 ```
 
 ```ts
 import { Component } from '@angular/core';
-import { createGrid, RsCellTemplate, RsDataGrid } from '@rowscape/angular';
+import { createGrid, RsCellTemplate, RsDataGrid } from '@chandan-labs/grid-angular';
 
 @Component({
   imports: [RsDataGrid, RsCellTemplate],
@@ -86,19 +88,19 @@ export class OrdersComponent {
 }
 ```
 
-Add `@rowscape/angular/styles.css` to your app's `styles`.
+Add `@chandan-labs/grid-angular/styles.css` to your app's `styles`.
 
 ## Architecture
 
 ```mermaid
 flowchart TB
-  subgraph core["@rowscape/core (no framework)"]
+  subgraph core["@chandan-labs/grid (no framework)"]
     G["Grid<br/>state · filter → sort → group → flatten<br/>view model"]
     D["connectGrid()<br/>scroll · keyboard · focus · pointer events"]
     D --> G
   end
-  R["@rowscape/react<br/>renders the view model"] --> G
-  A["@rowscape/angular<br/>renders the view model"] --> G
+  R["@chandan-labs/grid-react<br/>renders the view model"] --> G
+  A["@chandan-labs/grid-angular<br/>renders the view model"] --> G
   R -. "markup with data-rs-*" .-> D
   A -. "markup with data-rs-*" .-> D
 ```
@@ -107,11 +109,11 @@ All behavior lives in the core. The adapters only turn the view model into marku
 frameworks behave identically: **one Playwright suite runs against both demos**
 ([ADR 0001](./docs/adr/0001-headless-core-thin-adapters.md)).
 
-| Package             | Description                                                              |
-| ------------------- | ------------------------------------------------------------------------ |
-| `@rowscape/core`    | Engine, DOM behavior (`connectGrid`) and the shared stylesheet           |
-| `@rowscape/react`   | `<DataGrid>`, `useGrid`, `useGridView`, `renderCell`                     |
-| `@rowscape/angular` | `<rs-data-grid>`, `<ng-template rsCell>`, standalone, signals and OnPush |
+| Package                      | Description                                                              |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `@chandan-labs/grid`         | Engine, DOM behavior (`connectGrid`) and the shared stylesheet           |
+| `@chandan-labs/grid-react`   | `<DataGrid>`, `useGrid`, `useGridView`, `renderCell`                     |
+| `@chandan-labs/grid-angular` | `<rs-data-grid>`, `<ng-template rsCell>`, standalone, signals and OnPush |
 
 ## Benchmarks
 

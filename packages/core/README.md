@@ -1,4 +1,4 @@
-# @rowscape/core
+# @chandan-labs/grid
 
 The headless, framework-agnostic engine behind Rowscape: row model (filter, sort, group), virtualization, keyboard, selection and editing, plus the shared stylesheet.
 

@@ -2,7 +2,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import { useEffect } from 'react';
 import { DataGrid } from './DataGrid.js';
 import { useGrid, useGridView } from './useGrid.js';
-import type { ColumnDef } from '@rowscape/core';
+import type { ColumnDef } from '@chandan-labs/grid';
 
 interface Fruit {
   id: string;

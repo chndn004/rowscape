@@ -1,5 +1,5 @@
-import { Button } from '@chndn004/ui';
-import { DataGrid, useGrid, useGridView, type EditEvent } from '@rowscape/react';
+import { Button } from '@chandan-labs/ui';
+import { DataGrid, useGrid, useGridView, type EditEvent } from '@chandan-labs/grid-react';
 import {
   applyEdit,
   generateOrders,

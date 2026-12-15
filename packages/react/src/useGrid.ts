@@ -1,4 +1,4 @@
-import { createGrid, type Grid, type GridOptions, type GridView } from '@rowscape/core';
+import { createGrid, type Grid, type GridOptions, type GridView } from '@chandan-labs/grid';
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /**

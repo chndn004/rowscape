@@ -9,6 +9,6 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@rowscape/core": "workspace:^"
+    "@chandan-labs/grid": "workspace:^"
   }
 }

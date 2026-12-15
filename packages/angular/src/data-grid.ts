@@ -20,7 +20,7 @@ import {
   type Grid,
   type GridView,
   type RowView,
-} from '@rowscape/core';
+} from '@chandan-labs/grid';
 
 export interface CellTemplateContext<T> {
   /** The row's data. */
@@ -62,7 +62,7 @@ const HEADER_ROWS = 2;
 
 /**
  * Renders a Rowscape grid. All behavior (scrolling, keyboard, selection, editing) comes from
- * `connectGrid` in @rowscape/core, so this component only maps the view model to markup.
+ * `connectGrid` in @chandan-labs/grid, so this component only maps the view model to markup.
  * The markup matches the React adapter, so both share one stylesheet and one e2e suite.
  */
 @Component({

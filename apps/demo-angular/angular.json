@@ -17,7 +17,7 @@
             "index": "src/index.html",
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "styles": ["@rowscape/angular/styles.css", "src/styles.css"]
+            "styles": ["@chandan-labs/grid-angular/styles.css", "src/styles.css"]
           },
           "configurations": {
             "production": {

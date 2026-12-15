@@ -6,7 +6,7 @@ import {
   lightColors,
   radii,
   space,
-} from '@chndn004/tokens';
+} from '@chandan-labs/tokens';
 
 type TokenTree = { readonly [key: string]: string | TokenTree };
 
@@ -18,7 +18,7 @@ const declarations = (tree: TokenTree, path: string[] = []): string[] =>
   );
 
 /**
- * Applies @chndn004/tokens as the same --ui-* variables the React demo gets from @chndn004/ui,
+ * Applies @chandan-labs/tokens as the same --ui-* variables the React demo gets from @chandan-labs/ui,
  * so the Rowscape grid (which reads them) looks identical in both demos.
  */
 export function applyDesignTokens() {

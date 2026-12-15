@@ -1,4 +1,4 @@
-import type { ColumnDef } from '@rowscape/core';
+import type { ColumnDef } from '@chandan-labs/grid';
 
 export interface Order {
   id: string;

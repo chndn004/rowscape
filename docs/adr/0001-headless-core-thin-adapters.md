@@ -23,7 +23,7 @@ Three layers, each depending only on the one below:
    has an event handler of its own.
 
 The markup and CSS classes are a contract shared by both adapters, with one stylesheet
-(`@rowscape/core/styles.css`).
+(`@chandan-labs/grid/styles.css`).
 
 ## Consequences
 

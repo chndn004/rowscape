@@ -1,6 +1,6 @@
 {
-  "name": "@rowscape/core",
-  "version": "0.0.0",
+  "name": "@chandan-labs/grid",
+  "version": "0.1.0",
   "description": "Headless, framework-agnostic data grid engine: virtualization, sorting, filtering, grouping, selection and editing for 100k+ rows.",
   "license": "MIT",
   "type": "module",

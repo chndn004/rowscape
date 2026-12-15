@@ -1,4 +1,4 @@
-# @rowscape/angular
+# @chandan-labs/grid-angular
 
 Angular adapter for Rowscape, a fast, accessible data grid for 100k+ rows. Standalone component, signals and OnPush.
 

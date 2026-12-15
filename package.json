@@ -13,7 +13,7 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck",
     "lint": "eslint .",
-    "bench": "pnpm --filter @rowscape/core bench",
+    "bench": "pnpm --filter @chandan-labs/grid bench",
     "e2e": "pnpm --filter e2e e2e",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
